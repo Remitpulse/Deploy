@@ -12,6 +12,8 @@ Deployment runbook and scripts for the Remitpulse platform, a marketplace for di
 
 Current testnet: [web app](https://remitpulse-testnet.vercel.app) · [API health](https://remitpulse-testnet-api.onrender.com/health)
 
+The [verified Testnet flow](https://github.com/Remitpulse/frontend#verified-testnet-flow) shows Freighter registration and a purchase of a file for 0.05 Testnet USDC. The [confirmed purchase receipt](https://remitpulse-testnet-api.onrender.com/payments/tolisqayg7utqjylkpviyh3g/receipt) and [Stellar settlement](https://stellar.expert/explorer/testnet/tx/b58ddd10729457ec80ec1571c77e01fa84a208392c9ae4ddedfabca57acbec4f) verify the payment. The download preserved `stellar-fee-reference.txt` after [backend PR #99](https://github.com/Remitpulse/backend/pull/99).
+
 Deploy in this order: contracts, database, backend, frontend. You need Node.js 20 or later.
 
 ## 1. Contracts
@@ -73,3 +75,7 @@ BACKEND_URL=https://your-api ADMIN_API_KEY=... npm run smoke
 ```
 
 Seeded resources stay hidden until verified from **My Vault** in the web app.
+
+## Attribution
+
+This runbook and its deployment scripts build on [AtriumMind’s deployment repository](https://github.com/AtriumMind/AtriumMind-deploy), with work recorded under [bolu26](https://github.com/bolu26). The [Remitpulse rename commit](https://github.com/Remitpulse/Deploy/commit/0798118) preserves that history. Later Remitpulse work includes the Render and Vercel runbook, updated seed and smoke test scripts, and script CI.
