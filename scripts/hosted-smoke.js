@@ -10,10 +10,12 @@ import { pathToFileURL } from "node:url";
 
 const DEFAULT_TIMEOUT_MS = 90_000; // a sleeping free-tier backend can be slow
 
-async function request(url, { timeoutMs, ...init }) {
+async function request(url, { timeoutMs, readBody = true, ...init }) {
   try {
     const res = await fetch(url, { ...init, signal: AbortSignal.timeout(timeoutMs) });
-    return { res, body: await res.text() };
+    if (readBody) return { res, body: await res.text() };
+    await res.body?.cancel();
+    return { res };
   } catch (err) {
     if (err.name === "TimeoutError") {
       throw new Error(`no response from ${url} within ${timeoutMs} ms; check that the service is running`);
@@ -80,6 +82,15 @@ export async function runHostedSmoke(inputs, { timeoutMs = DEFAULT_TIMEOUT_MS } 
       throw new Error(`Access-Control-Allow-Origin is ${allowed ?? "missing"}, expected ${origin}; check ALLOWED_ORIGINS`);
     }
     return allowed;
+  });
+
+  await check("Database debug route is absent", async () => {
+    const url = new URL("/debug/db", backend);
+    const { res } = await request(url, { timeoutMs, readBody: false, redirect: "manual" });
+    if (res.status !== 404) {
+      throw new Error(`expected HTTP 404, received HTTP ${res.status}; deploy the hardened backend`);
+    }
+    return "HTTP 404";
   });
 
   return results;
