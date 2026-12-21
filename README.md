@@ -3,6 +3,8 @@
 Complete step-by-step guide to go from zero to a live testnet deployment
 ready for SCF Build Award submission.
 
+Current testnet: [web app](https://remitpulse-testnet.vercel.app) · [API](https://remitpulse-testnet-api.onrender.com/health) (hosted on Render; the Railway steps below are an alternative).
+
 **Total time: ~3 hours** (mostly waiting for builds/deploys)
 
 ---
@@ -114,7 +116,7 @@ BACKEND_URL=https://[your-railway-app].up.railway.app \
 node scripts/05-seed-catalog.js
 ```
 
-This publishes 3 real resources to the catalog.
+Set `PUBLISHER1_PUBLIC` and `PUBLISHER2_PUBLIC` first. This publishes 3 resources; each stays hidden until verified from **My Vault** in the web app.
 
 ### Step 9 — Smoke test
 
@@ -124,12 +126,12 @@ ADMIN_API_KEY=[your_admin_key] \
 node scripts/06-smoke-test.js
 ```
 
-All 6 checks should pass. Fix any failures before submitting.
+All checks should pass. Fix any failures before submitting.
 
 ### Step 10 — Record demo video
 
 SCF requires a 3–5 minute demo video. Record:
-1. Show the live URL (https://remitpulse.vercel.app)
+1. Show the live URL (https://remitpulse-testnet.vercel.app)
 2. Connect Freighter wallet
 3. Browse the catalog — show 3 real resources
 4. Click "Buy" on one resource — approve the USDC payment
@@ -160,3 +162,13 @@ See [docs/contract-deploy-guide.md](./docs/contract-deploy-guide.md) for contrac
 See [docs/railway-deploy.md](./docs/railway-deploy.md) for backend issues.
 
 For SCF questions: Stellar Dev Discord → #scf-general
+
+---
+
+## Repo siblings
+
+| Repo | Description |
+|---|---|
+| [Remitpulse-frontend](https://github.com/Remitpulse/frontend) | React UI |
+| [Remitpulse-backend](https://github.com/Remitpulse/backend) | Express API |
+| [Remitpulse-contracts](https://github.com/Remitpulse/contracts) | Soroban contracts |
