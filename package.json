@@ -7,7 +7,9 @@
     "keys": "node scripts/01-generate-keypairs.js",
     "fund": "node scripts/02-fund-accounts.js",
     "seed": "node scripts/05-seed-catalog.js",
-    "smoke": "node scripts/06-smoke-test.js"
+    "smoke": "node scripts/06-smoke-test.js",
+    "smoke:hosted": "node scripts/hosted-smoke.js",
+    "test": "node --test test/*.test.js"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
