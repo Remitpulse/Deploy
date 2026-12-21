@@ -69,3 +69,4 @@ echo "Next → initialise contracts:"
 echo "  source contract-ids.env"
 echo "  bash scripts/04-init-contracts.sh"
 echo ""
+

@@ -145,3 +145,4 @@ for (const r of published) {
 }
 console.log("\nNext → verify everything end-to-end:");
 console.log("  node scripts/06-smoke-test.js\n");
+
