@@ -1,4 +1,4 @@
-# AtriumMind Backend — Full Deployment Guide
+# Remitpulse Backend — Full Deployment Guide
 ## Supabase + Railway (both free tier, ~20 minutes total)
 
 ---
@@ -27,7 +27,7 @@
 
 1. Click **New project**
 2. Fill in:
-   - **Name:** `atriumind-testnet`
+   - **Name:** `remitpulse-testnet`
    - **Database Password:** choose a strong password — **write it down, you'll need it**
    - **Region:** choose the one closest to you (Lagos → `eu-west-2` London or `us-east-1`)
 3. Click **Create new project**
@@ -98,7 +98,7 @@ It looks like: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSJ...`
 1. From the Railway dashboard click **New Project**
 2. Select **Deploy from GitHub repo**
 3. If this is your first time, click **Configure GitHub App** and give Railway access to your repositories
-4. Search for and select **`bolu26/AtriumMind-backend`**
+4. Search for and select **`bolu26/Remitpulse-backend`**
 5. Click **Deploy Now**
 
 Railway will start building automatically using the `Dockerfile` in the repo.
@@ -117,7 +117,7 @@ Railway will start building automatically using the `Dockerfile` in the repo.
 
 ### Step 2.4 — Set environment variables
 
-This is the most important step. Click on your **AtriumMind-backend** service (the box in the project), then click the **Variables** tab.
+This is the most important step. Click on your **Remitpulse-backend** service (the box in the project), then click the **Variables** tab.
 
 Add each variable below. Click **+ New Variable** for each one.
 
@@ -188,7 +188,7 @@ After adding all variables, Railway will **automatically redeploy**.
 
 The database is empty. You need to apply the schema.
 
-1. Click on your **AtriumMind-backend** service
+1. Click on your **Remitpulse-backend** service
 2. Click the **Settings** tab
 3. Scroll to **Deploy** → find **Custom Start Command** — leave it as is (uses Dockerfile CMD)
 4. Now open the **Shell** tab (or click the terminal icon)
@@ -217,7 +217,7 @@ echo "All migrations done"
 
 1. Click on your service
 2. Click the **Settings** tab → **Networking** → **Generate Domain**
-3. Railway gives you a URL like: `atriumind-backend-production.up.railway.app`
+3. Railway gives you a URL like: `remitpulse-backend-production.up.railway.app`
 4. **Save this** — you'll need it for the frontend
 
 ---
@@ -252,8 +252,8 @@ Now add the 3 real resources to the catalog.
 curl -X POST https://your-app.up.railway.app/publishers \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "AtriumMind Research Lab",
-    "email": "research@atriumind.demo",
+    "name": "Remitpulse Research Lab",
+    "email": "research@remitpulse.demo",
     "walletAddress": "GDEJJLXV2CNHF5HEGX34MU4G6L4PRVUAGD4ANF77ZDYTQJKSDSDYVVI6"
   }'
 ```
@@ -268,8 +268,8 @@ Copy the `apiKey` from the response. It looks like `ak_...`. **Save it.**
 curl -X POST https://your-app.up.railway.app/publishers \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "AtriumMind Data Studio",
-    "email": "data@atriumind.demo",
+    "name": "Remitpulse Data Studio",
+    "email": "data@remitpulse.demo",
     "walletAddress": "GBXL7OEOSVNSESHD7Q2BYVVA2KPQLSSIRLDSY6HFNYPXHCEBKPNCJQKX"
   }'
 ```
@@ -333,7 +333,7 @@ You should see 3 resources in the response. ✅
 
 ### Step 4.1 — Go to your Vercel project
 
-1. Go to **[vercel.com](https://vercel.com)** → your AtriumMind-frontend project
+1. Go to **[vercel.com](https://vercel.com)** → your Remitpulse-frontend project
 2. Click **Settings** → **Environment Variables**
 
 ### Step 4.2 — Update VITE_API_URL
@@ -426,4 +426,4 @@ subscription:   CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6
 
 ---
 
-*If you get stuck on any step, open an issue at https://github.com/bolu26/AtriumMind-backend/issues*
+*If you get stuck on any step, open an issue at https://github.com/bolu26/Remitpulse-backend/issues*
