@@ -1,5 +1,13 @@
 # Remitpulse Deploy
 
+<p align="center">
+  <a href="https://github.com/Remitpulse/Deploy/actions/workflows/ci.yml"><img src="https://github.com/Remitpulse/Deploy/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Node.js-20-6da13f" alt="Node.js 20">
+  <img src="https://img.shields.io/badge/Stellar-x402-7D00FF" alt="Stellar x402">
+  <img src="https://img.shields.io/badge/network-Testnet-blue" alt="Testnet">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT"></a>
+</p>
+
 Deployment runbook and scripts for the Remitpulse platform, a marketplace for digital resources paid for with USDC on Stellar over HTTP 402 (x402).
 
 ## Repositories
