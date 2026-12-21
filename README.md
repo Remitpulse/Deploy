@@ -32,11 +32,11 @@ Install these before starting:
 # Rust + wasm target
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source ~/.cargo/env
-rustup target add wasm32-unknown-unknown
+rustup target add wasm32v1-none
 
 # Soroban CLI
-cargo install --locked soroban-cli
-soroban --version   # should print 21.x.x
+cargo install --locked stellar-cli
+stellar --version
 
 # Node.js 20+ (for scripts)
 node --version   # should print v20.x.x
@@ -67,18 +67,17 @@ node scripts/02-fund-accounts.js \
 
 Verify at: https://stellar.expert/explorer/testnet/account/G[DEPLOYER]
 
-### Step 3–4 — Deploy + init contracts
+### Step 3–4 — Deploy contracts
 
-```bash
-export DEPLOYER_SECRET=S[your_deployer_secret]
-export BACKEND_PUBLIC=G[your_backend_public_key]
+Use the **Testnet Deploy** workflow in [Remitpulse/contracts](https://github.com/Remitpulse/contracts/actions/workflows/testnet-deploy.yml). Admins are set at deployment, so no separate init step is needed.
 
-bash scripts/03-deploy-contracts.sh    # builds + deploys, ~20 min
-source contract-ids.env
-bash scripts/04-init-contracts.sh      # calls init() on each contract
-```
+| Contract | Current Testnet ID |
+|---|---|
+| vault-registry | `CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV` |
+| access-lease | `CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4` |
+| subscription | `CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV` |
 
-Save the contract IDs from `contract-ids.env` — you need them for the backend.
+---
 
 ### Step 5 — Deploy backend to Railway
 
@@ -87,10 +86,9 @@ Follow: [docs/railway-deploy.md](./docs/railway-deploy.md)
 Key env vars to set in Railway:
 ```
 DATABASE_URL         = your Supabase connection string
-STELLAR_CONTRACT_VAULT_REGISTRY  = from contract-ids.env
-STELLAR_CONTRACT_ACCESS_LEASE    = from contract-ids.env
-STELLAR_CONTRACT_SUBSCRIPTION    = from contract-ids.env
-STELLAR_SECRET_KEY   = your BACKEND secret key
+VAULT_REGISTRY_CONTRACT_ID  = from contract-ids.env
+REGISTRY_CONTRACT_ID            = from contract-ids.env
+AGENT_SECRET_KEY     = your BACKEND secret key
 ADMIN_API_KEY        = openssl rand -hex 32
 ```
 
@@ -98,7 +96,7 @@ ADMIN_API_KEY        = openssl rand -hex 32
 
 In Railway shell:
 ```bash
-pnpm drizzle-kit migrate
+npm run db:migrate
 ```
 
 ### Step 7 — Frontend already on Vercel
