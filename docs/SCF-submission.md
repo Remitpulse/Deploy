@@ -52,19 +52,19 @@ Remitpulse uses Stellar as the **core settlement and access-control layer** — 
 
 | Contract | Contract ID | Stellar Expert |
 |----------|-------------|----------------|
-| vault-registry | `CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H` | [View](https://stellar.expert/explorer/testnet/contract/CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H) |
-| access-lease | `CDQZBCEPN6RCJAQLEKB3ZRNLUZXDCCFMVIS6STZNAOEAQLXD3FUBNQGX` | [View](https://stellar.expert/explorer/testnet/contract/CDQZBCEPN6RCJAQLEKB3ZRNLUZXDCCFMVIS6STZNAOEAQLXD3FUBNQGX) |
-| subscription | `CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6` | [View](https://stellar.expert/explorer/testnet/contract/CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6) |
+| vault-registry | `CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV` | [View](https://stellar.expert/explorer/testnet/contract/CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV) |
+| access-lease | `CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4` | [View](https://stellar.expert/explorer/testnet/contract/CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4) |
+| subscription | `CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV` | [View](https://stellar.expert/explorer/testnet/contract/CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV) |
 
-Deployed via GitHub Actions CI: [view workflow run](https://github.com/bolu26/Remitpulse-contracts/actions)
+Deployed via GitHub Actions CI: [view workflow run](https://github.com/Remitpulse/contracts/actions)
 
 ### GitHub Repositories ✅
 
 | Repo | URL | CI Status |
 |------|-----|-----------|
-| Remitpulse-frontend | https://github.com/bolu26/Remitpulse-frontend | [![CI](https://github.com/bolu26/Remitpulse-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/bolu26/Remitpulse-frontend/actions) |
-| Remitpulse-backend | https://github.com/bolu26/Remitpulse-backend | [![CI](https://github.com/bolu26/Remitpulse-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/bolu26/Remitpulse-backend/actions) |
-| Remitpulse-contracts | https://github.com/bolu26/Remitpulse-contracts | [![Deploy](https://github.com/bolu26/Remitpulse-contracts/actions/workflows/testnet-deploy.yml/badge.svg)](https://github.com/bolu26/Remitpulse-contracts/actions) |
+| Remitpulse-frontend | https://github.com/Remitpulse/frontend | [![CI](https://github.com/Remitpulse/frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/Remitpulse/frontend/actions) |
+| Remitpulse-backend | https://github.com/Remitpulse/backend | [![CI](https://github.com/Remitpulse/backend/actions/workflows/ci.yml/badge.svg)](https://github.com/Remitpulse/backend/actions) |
+| Remitpulse-contracts | https://github.com/Remitpulse/contracts | [![Deploy](https://github.com/Remitpulse/contracts/actions/workflows/testnet-deploy.yml/badge.svg)](https://github.com/Remitpulse/contracts/actions) |
 
 ### Backend (in progress)
 - Build: ✅ TypeScript compiles successfully
@@ -186,14 +186,14 @@ Remitpulse Backend (Express + TypeScript)
 
 | Resource | URL |
 |---|---|
-| GitHub — Frontend | https://github.com/bolu26/Remitpulse-frontend |
-| GitHub — Backend | https://github.com/bolu26/Remitpulse-backend |
-| GitHub — Contracts | https://github.com/bolu26/Remitpulse-contracts |
-| Deployed contracts | https://github.com/bolu26/Remitpulse-contracts/blob/main/deployed/contract-ids.env |
-| vault-registry on testnet | https://stellar.expert/explorer/testnet/contract/CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H |
-| access-lease on testnet | https://stellar.expert/explorer/testnet/contract/CDQZBCEPN6RCJAQLEKB3ZRNLUZXDCCFMVIS6STZNAOEAQLXD3FUBNQGX |
-| subscription on testnet | https://stellar.expert/explorer/testnet/contract/CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6 |
-| Deploy workflow | https://github.com/bolu26/Remitpulse-contracts/actions/workflows/testnet-deploy.yml |
+| GitHub — Frontend | https://github.com/Remitpulse/frontend |
+| GitHub — Backend | https://github.com/Remitpulse/backend |
+| GitHub — Contracts | https://github.com/Remitpulse/contracts |
+| Deployed contracts | https://github.com/Remitpulse/contracts/blob/main/deployed/contract-ids.env |
+| vault-registry on testnet | https://stellar.expert/explorer/testnet/contract/CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV |
+| access-lease on testnet | https://stellar.expert/explorer/testnet/contract/CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4 |
+| subscription on testnet | https://stellar.expert/explorer/testnet/contract/CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV |
+| Deploy workflow | https://github.com/Remitpulse/contracts/actions/workflows/testnet-deploy.yml |
 | Demo video | [to be recorded — see checklist below] |
 
 ---

@@ -5,7 +5,7 @@ Railway gives you a free $5/month credit — enough to run the backend 24/7 for 
 ## 1. Prerequisites
 
 - Railway account at [railway.app](https://railway.app) (GitHub login)
-- `Remitpulse-backend` pushed to `github.com/bolu26/Remitpulse-backend` ✅ (already done)
+- `Remitpulse-backend` pushed to `github.com/Remitpulse/backend` ✅ (already done)
 - Supabase project for the database (free tier at [supabase.com](https://supabase.com))
 
 ---

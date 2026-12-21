@@ -136,12 +136,12 @@ Add each variable below. Click **+ New Variable** for each one.
 | `SOROBAN_RPC_URL` | `https://soroban-testnet.stellar.org` | Fixed value |
 | `USDC_CONTRACT_ID` | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` | Fixed — testnet USDC |
 | `PAY_TO` | `GCK7ALS7EP5DQG4UZMON3XTNUE7SSIW27XW24UOLXDHBOHWEWIGZVPZF` | Your BACKEND wallet public key |
-| `AGENT_SECRET_KEY` | `SD52YGCD2IS7BS7ULV5VKGHXIJAJUMQJV6M3M34Z2GNAPSYBDUQHCOLX` | Your BACKEND wallet secret key |
-| `REGISTRY_SECRET_KEY` | `SD52YGCD2IS7BS7ULV5VKGHXIJAJUMQJV6M3M34Z2GNAPSYBDUQHCOLX` | Same as AGENT_SECRET_KEY |
-| `VAULT_REGISTRY_CONTRACT_ID` | `CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H` | Deployed contract |
-| `REGISTRY_CONTRACT_ID` | `CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H` | Same as above |
+| `AGENT_SECRET_KEY` | `<your-stellar-secret-key>` | Your BACKEND wallet secret key |
+| `REGISTRY_SECRET_KEY` | `<your-stellar-secret-key>` | Same as AGENT_SECRET_KEY |
+| `VAULT_REGISTRY_CONTRACT_ID` | `CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV` | Deployed contract |
+| `REGISTRY_CONTRACT_ID` | `CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV` | Same as above |
 | `OPENROUTER_API_KEY` | Get a free key at [openrouter.ai](https://openrouter.ai) | Free tier available |
-| `ADMIN_API_KEY` | `atrium-admin-2025-xK9mP3nQ8rL2vB7s` | Keep this secret |
+| `ADMIN_API_KEY` | `<your-admin-api-key>` | Keep this secret |
 
 ---
 
@@ -169,12 +169,12 @@ NETWORK=testnet
 SOROBAN_RPC_URL=https://soroban-testnet.stellar.org
 USDC_CONTRACT_ID=CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA
 PAY_TO=GCK7ALS7EP5DQG4UZMON3XTNUE7SSIW27XW24UOLXDHBOHWEWIGZVPZF
-AGENT_SECRET_KEY=SD52YGCD2IS7BS7ULV5VKGHXIJAJUMQJV6M3M34Z2GNAPSYBDUQHCOLX
-REGISTRY_SECRET_KEY=SD52YGCD2IS7BS7ULV5VKGHXIJAJUMQJV6M3M34Z2GNAPSYBDUQHCOLX
-VAULT_REGISTRY_CONTRACT_ID=CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H
-REGISTRY_CONTRACT_ID=CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H
+AGENT_SECRET_KEY=<your-stellar-secret-key>
+REGISTRY_SECRET_KEY=<your-stellar-secret-key>
+VAULT_REGISTRY_CONTRACT_ID=CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV
+REGISTRY_CONTRACT_ID=CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV
 OPENROUTER_API_KEY=sk-or-...   ← FILL IN (get free at openrouter.ai)
-ADMIN_API_KEY=atrium-admin-2025-xK9mP3nQ8rL2vB7s
+ADMIN_API_KEY=<your-admin-api-key>
 NODE_ENV=production
 PORT=3000
 FACILITATOR_URL=https://www.x402.org/facilitator
@@ -235,7 +235,7 @@ https://your-app.up.railway.app/resources
 
 # Admin stats — needs header
 curl https://your-app.up.railway.app/admin/stats \
-  -H "X-Admin-Key: atrium-admin-2025-xK9mP3nQ8rL2vB7s"
+  -H "X-Admin-Key: <your-admin-api-key>"
 ```
 
 If `/health` returns `{"status":"ok"}` — your backend is live. ✅
@@ -360,7 +360,7 @@ Run these to confirm everything works end-to-end:
 
 ```bash
 BACKEND="https://your-app.up.railway.app"
-ADMIN_KEY="atrium-admin-2025-xK9mP3nQ8rL2vB7s"
+ADMIN_KEY="<your-admin-api-key>"
 
 echo "1. Health check"
 curl -s $BACKEND/health | python3 -m json.tool
@@ -398,16 +398,16 @@ echo "  Paywall returns HTTP $CODE (expected 402)"
 ### Contract IDs (copy these into your SCF submission)
 
 ```
-vault-registry: CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H
-access-lease:   CDQZBCEPN6RCJAQLEKB3ZRNLUZXDCCFMVIS6STZNAOEAQLXD3FUBNQGX
-subscription:   CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6
+vault-registry: CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV
+access-lease:   CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4
+subscription:   CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV
 ```
 
 ### Stellar Expert links (put these in your SCF submission)
 
-- [vault-registry](https://stellar.expert/explorer/testnet/contract/CBQEIMSRPSRKJJHGOELZTP3CISZVHZ6WPKZTWJMYZXHFXPGHHWFQBD4H)
-- [access-lease](https://stellar.expert/explorer/testnet/contract/CDQZBCEPN6RCJAQLEKB3ZRNLUZXDCCFMVIS6STZNAOEAQLXD3FUBNQGX)
-- [subscription](https://stellar.expert/explorer/testnet/contract/CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6)
+- [vault-registry](https://stellar.expert/explorer/testnet/contract/CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV)
+- [access-lease](https://stellar.expert/explorer/testnet/contract/CBJLTC6CO67ONAREIC7L7NRUEG4FFJ5X7F6JP226X2FFDEZDC6VFRXU4)
+- [subscription](https://stellar.expert/explorer/testnet/contract/CCQXGNXDECJJ7PRLNFAAFDXBBWKMGN6C35W2WI7UZW4UZXH7FL2KT7RV)
 
 ---
 
@@ -426,4 +426,4 @@ subscription:   CCCE6Q6WHDICGMQWXXXMM6X7YDGK3BXU4JNQJNSIA6XQRC52MQL42CD6
 
 ---
 
-*If you get stuck on any step, open an issue at https://github.com/bolu26/Remitpulse-backend/issues*
+*If you get stuck on any step, open an issue at https://github.com/Remitpulse/backend/issues*
