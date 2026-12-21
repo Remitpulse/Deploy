@@ -78,4 +78,6 @@ Seeded resources stay hidden until verified from **My Vault** in the web app.
 
 ## Attribution
 
-This runbook and its deployment scripts build on [AtriumMind’s deployment repository](https://github.com/AtriumMind/AtriumMind-deploy), with work recorded under [bolu26](https://github.com/bolu26). The [Remitpulse rename commit](https://github.com/Remitpulse/Deploy/commit/0798118) preserves that history. Later Remitpulse work includes the Render and Vercel runbook, updated seed and smoke test scripts, and script CI.
+This runbook and its deployment scripts build on [AtriumMind’s deployment repository](https://github.com/AtriumMind/AtriumMind-deploy). The [Remitpulse rename commit](https://github.com/Remitpulse/Deploy/commit/0798118) preserves that history. Later Remitpulse work includes the Render and Vercel runbook, updated seed and smoke test scripts, and script CI.
+
+This repository is distributed under the [MIT License](./LICENSE).
