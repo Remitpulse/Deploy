@@ -2,12 +2,12 @@
   "name": "remitpulse-deploy",
   "version": "1.0.0",
   "type": "module",
-  "description": "Remitpulse deployment scripts and SCF submission docs",
+  "description": "Deployment runbook and scripts for the Remitpulse platform",
   "scripts": {
-    "step1": "node scripts/01-generate-keypairs.js",
-    "step2": "node scripts/02-fund-accounts.js",
-    "step5": "node scripts/05-seed-catalog.js",
-    "step6": "node scripts/06-smoke-test.js"
+    "keys": "node scripts/01-generate-keypairs.js",
+    "fund": "node scripts/02-fund-accounts.js",
+    "seed": "node scripts/05-seed-catalog.js",
+    "smoke": "node scripts/06-smoke-test.js"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

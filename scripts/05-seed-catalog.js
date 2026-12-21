@@ -1,5 +1,5 @@
 /**
- * Remitpulse — Step 5: Seed the catalog with 3 real resources
+ * Remitpulse — Seed the catalog with 3 real resources
  *
  * This script:
  *   1. Creates 2 publisher accounts via the backend API
@@ -7,11 +7,11 @@
  *   3. Verifies each resource appears in the public catalog
  *
  * Prerequisites:
- *   - Backend API running (local or Railway)
+ *   - Backend API running (local or hosted)
  *   - Set env vars below
  *
  * Usage:
- *   BACKEND_URL=https://your-app.railway.app \
+ *   BACKEND_URL=https://your-api \
  *   node scripts/05-seed-catalog.js
  */
 
