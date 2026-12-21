@@ -68,3 +68,4 @@ echo ""
 echo "Next → register resources:"
 echo "  node scripts/05-seed-catalog.js"
 echo ""
+

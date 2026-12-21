@@ -35,3 +35,4 @@ console.log("═".repeat(56));
 console.log("Next → fund each account:");
 console.log("  node scripts/02-fund-accounts.js");
 console.log("  (or use https://laboratory.stellar.org/#account-creator?network=test)\n");
+

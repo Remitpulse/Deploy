@@ -160,3 +160,4 @@ soroban contract invoke \
 | `insufficient balance` | Fund deployer wallet — needs XLM for fees |
 | `contract already exists` | Use `--wasm-hash` flag to reuse existing upload |
 | `Error: HostError: Value(InvalidInput)` | Check argument types match contract signature |
+
