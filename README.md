@@ -78,7 +78,7 @@ Seeded resources stay hidden until verified from **My Vault** in the web app.
 
 ## Check a hosted deployment
 
-A read-only check that the web app loads, the backend reports the expected Testnet contract, and CORS allows the app. No wallet, key or transaction is needed.
+A read-only check that the web app loads, the backend reports the expected Testnet contract, CORS allows the app, and the old database debug URL returns HTTP 404. No wallet, key or transaction is needed.
 
 ```bash
 FRONTEND_URL=https://remitpulse-testnet.vercel.app \

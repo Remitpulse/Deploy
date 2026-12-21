@@ -17,10 +17,19 @@ async function fixture(t, handler) {
   return `http://127.0.0.1:${server.address().port}`;
 }
 
-async function deployment(t, { title = "Remitpulse", network = "testnet", contractId = CONTRACT, cors, hang } = {}) {
+async function deployment(t, { title = "Remitpulse", network = "testnet", contractId = CONTRACT, cors, hang, debugStatus = 404 } = {}) {
   const frontendUrl = await fixture(t, (_req, res) => res.end(`<title>${title}</title>`));
-  const backendUrl = await fixture(t, (_req, res) => {
+  const backendUrl = await fixture(t, (req, res) => {
     if (hang) return;
+    if (req.url === "/debug/db") {
+      res.statusCode = debugStatus;
+      if (debugStatus === 302) res.setHeader("Location", "/not-found");
+      return res.end("fixture response");
+    }
+    if (req.url !== "/registry/status") {
+      res.statusCode = 404;
+      return res.end();
+    }
     const allow = cors === undefined ? frontendUrl : cors;
     if (allow) res.setHeader("Access-Control-Allow-Origin", allow);
     res.end(JSON.stringify({ network, contractId }));
@@ -35,6 +44,8 @@ test("passes a healthy deployment", async (t) => {
 });
 
 for (const [label, options, expected] of [
+  ["a public database debug route", { debugStatus: 200 }, /expected HTTP 404, received HTTP 200/],
+  ["a redirected database debug route", { debugStatus: 302 }, /expected HTTP 404, received HTTP 302/],
   ["wrong page", { title: "Old app" }, /title does not say Remitpulse/],
   ["wrong network", { network: "mainnet" }, /expected "testnet"/],
   ["wrong contract", { contractId: "C" + "B".repeat(55) }, /update the backend settings/],
