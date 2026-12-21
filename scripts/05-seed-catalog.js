@@ -23,12 +23,12 @@ const PUBLISHERS = [
   {
     name:          "Remitpulse Research Lab",
     email:         "research@remitpulse.demo",
-    walletAddress: process.env.PUBLISHER1_PUBLIC ?? "GCKIQDFNL4XFUCYVTPXPJQ4B5EQMUMHZXG3IQMPNHILGQBXQNQ4OQQL",
+    walletAddress: process.env.PUBLISHER1_PUBLIC,
   },
   {
     name:          "Remitpulse Data Studio",
     email:         "data@remitpulse.demo",
-    walletAddress: process.env.PUBLISHER2_PUBLIC ?? "GDMRXXCJGU7BPQZLULXUIFXKDKWKNZZN2YQJM7SQGFHFQFBUFZXRRCXP",
+    walletAddress: process.env.PUBLISHER2_PUBLIC,
   },
 ];
 
@@ -71,7 +71,7 @@ const RESOURCES = [
 // ── Helpers ───────────────────────────────────────────────────────────────────
 async function post(path, body, apiKey) {
   const headers = { "Content-Type": "application/json" };
-  if (apiKey) headers["Authorization"] = `Bearer ${apiKey}`;
+  if (apiKey) headers["x-api-key"] = apiKey;
   const res  = await fetch(`${BASE}${path}`, { method: "POST", headers, body: JSON.stringify(body) });
   const json = await res.json();
   if (!res.ok) throw new Error(`POST ${path} → ${res.status}: ${JSON.stringify(json)}`);
@@ -90,13 +90,18 @@ console.log(`\n▸ Seeding Remitpulse catalog at ${BASE}\n`);
 
 const apiKeys = [];
 
+if (PUBLISHERS.some((p) => !p.walletAddress)) {
+  console.error("Set PUBLISHER1_PUBLIC and PUBLISHER2_PUBLIC to your own testnet public keys.");
+  process.exit(1);
+}
+
 // 1. Create publishers
 for (const pub of PUBLISHERS) {
   try {
     console.log(`  Creating publisher: ${pub.name}…`);
     const result = await post("/publishers", pub);
     apiKeys.push(result.apiKey);
-    console.log(`  ✅ ${pub.name} — API key: ${result.apiKey.slice(0, 12)}…`);
+    console.log(`  ✅ ${pub.name} created`);
   } catch (err) {
     // Publisher may already exist on re-runs
     console.warn(`  ⚠  ${pub.name}: ${err.message} (may already exist)`);
@@ -128,7 +133,7 @@ for (const r of RESOURCES) {
 // 3. Verify catalog
 console.log("\n  Verifying catalog…");
 try {
-  const catalog = await get("/resources?listed=true");
+  const catalog = await get("/resources");
   const items   = catalog.resources ?? catalog.data ?? catalog;
   console.log(`  ✅ Catalog has ${Array.isArray(items) ? items.length : "?"} listed resource(s)\n`);
 } catch (err) {
@@ -143,6 +148,7 @@ console.log("Published resources:");
 for (const r of published) {
   console.log(`  • ${r.id}  ${r.accessUrl}`);
 }
-console.log("\nNext → verify everything end-to-end:");
+console.log("\nNew resources stay hidden until verified (My Vault → Verify in the web app).");
+console.log("Next → verify everything end-to-end:");
 console.log("  node scripts/06-smoke-test.js\n");
 

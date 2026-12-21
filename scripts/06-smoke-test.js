@@ -15,7 +15,7 @@
  */
 
 const BASE      = process.env.BACKEND_URL ?? "http://localhost:3000";
-const ADMIN_KEY = process.env.ADMIN_API_KEY ?? "change_me";
+const ADMIN_KEY = process.env.ADMIN_API_KEY;
 
 let passed = 0;
 let failed = 0;
@@ -58,21 +58,34 @@ await check("Catalog returns resources", async () => {
   return `${Array.isArray(items) ? items.length : "?"} item(s)`;
 });
 
-// Paywall — expect 402
-await check("x402 paywall blocks unauthenticated access", async () => {
-  const res = await fetch(`${BASE}/resources/any-id`, { redirect: "manual" });
-  if (res.status !== 402) throw new Error(`Expected 402, got ${res.status}`);
-  return "returns 402 as expected";
-});
+// Paywall — expect 402 on a real listed resource
+const listed = await get("/resources").catch(() => []);
+if (listed.length === 0) {
+  console.log("  ⏭  x402 paywall — skipped, the catalog has no listed resource");
+} else {
+  await check("x402 paywall blocks unpaid access", async () => {
+    const res = await fetch(`${BASE}/resources/${listed[0].id}`, { redirect: "manual" });
+    if (res.status !== 402) throw new Error(`Expected 402, got ${res.status}`);
+    return "returns 402 as expected";
+  });
+}
 
 // Admin stats
-await check("Admin stats endpoint protected", async () => {
-  const res = await fetch(`${BASE}/admin/stats`, {
-    headers: { "X-Admin-Key": ADMIN_KEY },
+await check("Admin stats reject a missing key", async () => {
+  const res = await fetch(`${BASE}/admin/stats`);
+  if (res.status !== 401 && res.status !== 403) throw new Error(`Expected 401, got ${res.status}`);
+  return `returns ${res.status}`;
+});
+if (ADMIN_KEY) {
+  await check("Admin stats accept the admin key", async () => {
+    await get("/admin/stats", { "X-Admin-Key": ADMIN_KEY });
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const d = await res.json();
-  return `resources=${d.resources}, publishers=${d.publishers}`;
+}
+
+// Removed debug page stays removed
+await check("No public database page", async () => {
+  const res = await fetch(`${BASE}/debug/db`);
+  if (res.status !== 404) throw new Error(`Expected 404, got ${res.status} (redeploy the backend)`);
 });
 
 // OpenAPI docs
