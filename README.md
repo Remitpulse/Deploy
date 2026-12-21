@@ -76,6 +76,19 @@ BACKEND_URL=https://your-api ADMIN_API_KEY=... npm run smoke
 
 Seeded resources stay hidden until verified from **My Vault** in the web app.
 
+## Check a hosted deployment
+
+A read-only check that the web app loads, the backend reports the expected Testnet contract, and CORS allows the app. No wallet, key or transaction is needed.
+
+```bash
+FRONTEND_URL=https://remitpulse-testnet.vercel.app \
+BACKEND_URL=https://remitpulse-testnet-api.onrender.com \
+VAULT_REGISTRY_CONTRACT_ID=CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV \
+npm run smoke:hosted
+```
+
+It exits nonzero on a failure or timeout. You can also run the **Hosted smoke test** workflow from the Actions tab. `npm test` runs the pass and fail cases against a local fixture.
+
 ## Attribution
 
 This runbook and its deployment scripts build on [AtriumMind’s deployment repository](https://github.com/AtriumMind/AtriumMind-deploy). The [Remitpulse rename commit](https://github.com/Remitpulse/Deploy/commit/0798118) preserves that history. Later Remitpulse work includes the Render and Vercel runbook, updated seed and smoke test scripts, and script CI.

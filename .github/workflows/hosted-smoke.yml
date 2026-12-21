@@ -1,0 +1,26 @@
+name: Hosted smoke test
+
+# Read-only. No secrets, wallets or transactions.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [scripts/hosted-smoke.js, .github/workflows/hosted-smoke.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Live Testnet check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/hosted-smoke.js
+        env:
+          FRONTEND_URL: https://remitpulse-testnet.vercel.app
+          BACKEND_URL: https://remitpulse-testnet-api.onrender.com
+          VAULT_REGISTRY_CONTRACT_ID: CCWGENZYX6JDEUJJX4VBQCLLC2BRJO4MNXDQ7H6VNONCKHSUVP3R2PMV
