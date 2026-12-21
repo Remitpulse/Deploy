@@ -1,5 +1,5 @@
 /**
- * Remitpulse — Step 1: Generate Keypairs
+ * Remitpulse — Generate Keypairs
  * Run ONCE locally. Save output in a password manager.
  *
  * Usage:

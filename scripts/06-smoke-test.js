@@ -1,7 +1,7 @@
 /**
- * Remitpulse — Step 6: End-to-end smoke test
+ * Remitpulse — End-to-end smoke test
  *
- * Checks every critical path before submitting to SCF:
+ * Checks every critical path of a deployment:
  *   ✓ Backend health
  *   ✓ Registry on-chain count
  *   ✓ Catalog returns resources
@@ -9,7 +9,7 @@
  *   ✓ Admin stats endpoint works
  *
  * Usage:
- *   BACKEND_URL=https://your-app.railway.app \
+ *   BACKEND_URL=https://your-api \
  *   ADMIN_API_KEY=your_admin_key \
  *   node scripts/06-smoke-test.js
  */
@@ -99,7 +99,7 @@ await check("OpenAPI docs served", async () => {
 console.log(`\n${"─".repeat(50)}`);
 console.log(`  ${passed} passed  /  ${failed} failed`);
 if (failed === 0) {
-  console.log("\n  🎉 All checks passed — ready for SCF submission!\n");
+  console.log("\n  🎉 All checks passed — the deployment looks healthy.\n");
 } else {
   console.log("\n  ⚠  Fix the failures above before submitting.\n");
   process.exit(1);
