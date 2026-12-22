@@ -57,6 +57,13 @@ for (const [label, options, expected] of [
   });
 }
 
+test("checks a mainnet deployment when asked", async (t) => {
+  const inputs = await deployment(t, { network: "mainnet" });
+  assert.equal(failures(await runHostedSmoke({ ...inputs, network: "mainnet" })), "");
+  const testnet = await deployment(t);
+  assert.match(failures(await runHostedSmoke({ ...testnet, network: "mainnet" })), /expected "mainnet"/);
+});
+
 test("reports a timeout", async (t) => {
   const inputs = await deployment(t, { hang: true });
   assert.match(failures(await runHostedSmoke(inputs, { timeoutMs: 200 })), /within 200 ms/);
