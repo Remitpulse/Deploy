@@ -82,7 +82,7 @@ npm run seed
 BACKEND_URL=https://your-api ADMIN_API_KEY=... npm run smoke
 ```
 
-Seeded resources stay hidden until verified from **My Vault** in the web app.
+Seeded resources stay hidden until they are verified and registered from **My Vault** in the web app.
 
 ## Check a hosted deployment
 
@@ -96,6 +96,40 @@ npm run smoke:hosted
 ```
 
 It exits nonzero on a failure or timeout. You can also run the **Hosted smoke test** workflow from the Actions tab. `npm test` runs the pass and fail cases against a local fixture.
+
+## Going to mainnet
+
+**Mainnet is not deployed.** It uses real money, and the contracts cannot be upgraded once deployed. Run it next to testnet, never by switching the testnet services over: resources registered on testnet do not exist on mainnet.
+
+### Before you start
+
+- [ ] Someone outside the team has reviewed the contracts and the payment code
+- [ ] A purchase, a publish and a registration have been completed on testnet with a real wallet
+- [ ] Terms, refunds and any legal duties are settled
+- [ ] New wallets exist for deploying, for the backend and for platform fees. Never reuse testnet keys
+- [ ] You have a mainnet RPC URL from a [provider](https://developers.stellar.org/docs/data/apis/rpc/providers), and a mainnet [payment service](https://developers.stellar.org/docs/build/agentic-payments/x402/built-on-stellar) with its API key
+
+### Steps
+
+1. **Contracts.** In `Remitpulse/contracts`, create the `mainnet` environment with a required reviewer, add the settings listed at the top of `mainnet-deploy.yml`, and run **Mainnet Deploy**. Note the contract IDs.
+2. **Database.** Create a separate Supabase project and bucket, then run the migrations.
+3. **Backend.** Create a second Render service. Use the table above, with these differences:
+
+   | Variable | Mainnet value |
+   |---|---|
+   | `STELLAR_NETWORK` | `mainnet` |
+   | `NETWORK` | `stellar:pubnet` |
+   | `SOROBAN_RPC_URL` | your mainnet RPC URL |
+   | `FACILITATOR_URL` | your mainnet payment service |
+   | `FACILITATOR_API_KEY` | its API key |
+   | `VAULT_REGISTRY_CONTRACT_ID`, `REGISTRY_CONTRACT_ID` | the mainnet vault-registry ID |
+
+   Leave `USDC_CONTRACT_ID` unset. The server refuses to start if any testnet setting is left in.
+4. **Frontend.** Create a second Vercel project with `VITE_STELLAR_NETWORK=mainnet`, `VITE_API_URL`, `VITE_SITE_URL` and `VITE_SOROBAN_RPC_URL`. The RPC URL is visible to visitors, so restrict it to your domain.
+5. **Check.** Run `npm run smoke:hosted` with the mainnet addresses and `STELLAR_NETWORK=mainnet`.
+6. **Try it.** Publish one resource at a very low price, buy it from a different wallet, and confirm the creator received the USDC. Only then announce it.
+
+Every wallet that receives payments needs a USDC trustline first, or payments to it fail.
 
 ## Attribution
 

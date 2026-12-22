@@ -1,10 +1,12 @@
 /**
- * Read-only check of a hosted Testnet deployment. Needs no wallet, API key or
+ * Read-only check of a hosted deployment. Needs no wallet, API key or
  * transaction.
  *
  * Usage:
  *   FRONTEND_URL=https://app BACKEND_URL=https://api \
  *   VAULT_REGISTRY_CONTRACT_ID=C... npm run smoke:hosted
+ *
+ * Add STELLAR_NETWORK=mainnet to check a mainnet deployment.
  */
 import { pathToFileURL } from "node:url";
 
@@ -24,18 +26,21 @@ async function request(url, { timeoutMs, readBody = true, ...init }) {
   }
 }
 
-function parseInputs({ frontendUrl, backendUrl, contractId }) {
+function parseInputs({ frontendUrl, backendUrl, contractId, network = "testnet" }) {
+  if (network !== "testnet" && network !== "mainnet") {
+    throw new Error("STELLAR_NETWORK must be testnet or mainnet");
+  }
   if (!frontendUrl || !backendUrl || !contractId) {
     throw new Error("set FRONTEND_URL, BACKEND_URL and VAULT_REGISTRY_CONTRACT_ID");
   }
   if (!/^C[A-Z2-7]{55}$/.test(contractId)) {
     throw new Error("VAULT_REGISTRY_CONTRACT_ID is not a Stellar contract ID");
   }
-  return { frontend: new URL(frontendUrl), backend: new URL(backendUrl), contractId };
+  return { frontend: new URL(frontendUrl), backend: new URL(backendUrl), contractId, network };
 }
 
 export async function runHostedSmoke(inputs, { timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
-  const { frontend, backend, contractId } = parseInputs(inputs);
+  const { frontend, backend, contractId, network } = parseInputs(inputs);
   const origin = frontend.origin;
   const statusUrl = new URL("/registry/status", backend).href;
   const results = [];
@@ -67,13 +72,13 @@ export async function runHostedSmoke(inputs, { timeoutMs = DEFAULT_TIMEOUT_MS } 
     } catch {
       throw new Error(`${statusUrl} did not return JSON`);
     }
-    if (registry.network !== "testnet") {
-      throw new Error(`network is "${registry.network}", expected "testnet"; check STELLAR_NETWORK`);
+    if (registry.network !== network) {
+      throw new Error(`network is "${registry.network}", expected "${network}"; check STELLAR_NETWORK`);
     }
     if (registry.contractId !== contractId) {
       throw new Error(`backend uses ${registry.contractId}, expected ${contractId}; update the backend settings`);
     }
-    return `testnet, ${contractId}`;
+    return `${network}, ${contractId}`;
   });
 
   await check("Backend allows the web app (CORS)", async () => {
@@ -103,6 +108,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
       frontendUrl: process.env.FRONTEND_URL,
       backendUrl: process.env.BACKEND_URL,
       contractId: process.env.VAULT_REGISTRY_CONTRACT_ID,
+      network: process.env.STELLAR_NETWORK || undefined,
     });
     for (const r of results) {
       const line = `${r.name}: ${r.detail}`;
