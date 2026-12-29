@@ -74,6 +74,8 @@ Import `Remitpulse/frontend` and set `VITE_API_URL` to the backend URL and `VITE
 
 ## 5. Seed and check
 
+Create two Testnet publisher accounts and load their API keys into your shell before seeding. The script checks both keys against their wallet addresses and skips existing fixtures, including those still in My Vault. Rerun the same command after a partial failure.
+
 ```bash
 BACKEND_URL=https://your-api \
 PUBLISHER1_PUBLIC=G... PUBLISHER2_PUBLIC=G... \

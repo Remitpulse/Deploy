@@ -1,35 +1,9 @@
-/**
- * Remitpulse — Seed the catalog with 3 real resources
- *
- * This script:
- *   1. Creates 2 publisher accounts via the backend API
- *   2. Publishes 3 link resources (real, publicly accessible URLs)
- *   3. Verifies each resource appears in the public catalog
- *
- * Prerequisites:
- *   - Backend API running (local or hosted)
- *   - Set env vars below
- *
- * Usage:
- *   BACKEND_URL=https://your-api \
- *   node scripts/05-seed-catalog.js
- */
+import { createHash } from "node:crypto";
 
 const BASE = process.env.BACKEND_URL ?? "http://localhost:3000";
-
-// ── Real resources to publish ─────────────────────────────────────────────────
-// Each has a real, publicly accessible URL so the x402 paywall demo is genuine.
 const PUBLISHERS = [
-  {
-    name:          "Remitpulse Research Lab",
-    email:         "research@remitpulse.demo",
-    walletAddress: process.env.PUBLISHER1_PUBLIC,
-  },
-  {
-    name:          "Remitpulse Data Studio",
-    email:         "data@remitpulse.demo",
-    walletAddress: process.env.PUBLISHER2_PUBLIC,
-  },
+  { address: process.env.PUBLISHER1_PUBLIC, key: process.env.PUBLISHER1_API_KEY },
+  { address: process.env.PUBLISHER2_PUBLIC, key: process.env.PUBLISHER2_API_KEY },
 ];
 
 const RESOURCES = [
@@ -42,7 +16,6 @@ const RESOURCES = [
       "and multi-sig. Includes annotated Rust source for each pattern.",
     price:        "0.50",
     externalUrl:  "https://developers.stellar.org/docs/build/smart-contracts/example-contracts",
-    resourceType: "link",
   },
   {
     publisherIdx: 1,
@@ -53,7 +26,6 @@ const RESOURCES = [
       "CSV format, 90 days of data, updated weekly.",
     price:        "1.00",
     externalUrl:  "https://dashboard.stellar.org",
-    resourceType: "link",
   },
   {
     publisherIdx: 0,
@@ -64,91 +36,67 @@ const RESOURCES = [
       "and receipt verification. Includes working Node.js + React examples.",
     price:        "0.25",
     externalUrl:  "https://github.com/x402-org/x402",
-    resourceType: "link",
   },
 ];
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-async function post(path, body, apiKey) {
-  const headers = { "Content-Type": "application/json" };
-  if (apiKey) headers["x-api-key"] = apiKey;
-  const res  = await fetch(`${BASE}${path}`, { method: "POST", headers, body: JSON.stringify(body) });
-  const json = await res.json();
-  if (!res.ok) throw new Error(`POST ${path} → ${res.status}: ${JSON.stringify(json)}`);
-  return json;
+async function request(path, { method = "GET", body, key, idempotencyKey } = {}) {
+  const headers = { Accept: "application/json" };
+  if (key) headers["x-api-key"] = key;
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  if (body) headers["Content-Type"] = "application/json";
+  const response = await fetch(new URL(path, BASE), {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+    redirect: "error",
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!response.ok) throw new Error(method + " " + path + " returned HTTP " + response.status);
+  return response.json();
 }
 
-async function get(path) {
-  const res  = await fetch(`${BASE}${path}`);
-  const json = await res.json();
-  if (!res.ok) throw new Error(`GET ${path} → ${res.status}: ${JSON.stringify(json)}`);
-  return json;
-}
+async function main() {
+  if (PUBLISHERS.some(({ address, key }) => !address || !key)) {
+    throw new Error("Set PUBLISHER1_PUBLIC, PUBLISHER2_PUBLIC, PUBLISHER1_API_KEY and PUBLISHER2_API_KEY for two existing Testnet publishers.");
+  }
 
-// ── Main ──────────────────────────────────────────────────────────────────────
-console.log(`\n▸ Seeding Remitpulse catalog at ${BASE}\n`);
+  const registry = await request("/registry/status");
+  if (registry.network !== "testnet") throw new Error("Catalog seeding requires a Testnet backend.");
 
-const apiKeys = [];
+  const inventories = await Promise.all(PUBLISHERS.map(async ({ address, key }, index) => {
+    const publisher = await request("/publishers/me", { key });
+    if (publisher.walletAddress !== address) {
+      throw new Error("API key does not match publisher " + (index + 1) + ".");
+    }
+    const existing = await request("/publishers/me/resources", { key });
+    if (!Array.isArray(existing)) throw new Error("Could not read publisher " + (index + 1) + " resources.");
+    return existing;
+  }));
 
-if (PUBLISHERS.some((p) => !p.walletAddress)) {
-  console.error("Set PUBLISHER1_PUBLIC and PUBLISHER2_PUBLIC to your own testnet public keys.");
-  process.exit(1);
-}
+  for (const { publisherIdx, ...resource } of RESOURCES) {
+    const existing = inventories[publisherIdx];
+    const match = existing.find(({ title, externalUrl }) =>
+      title === resource.title && externalUrl === resource.externalUrl);
+    if (match) {
+      console.log("Skipped " + resource.title + " (" + match.id + ")");
+      continue;
+    }
 
-// 1. Create publishers
-for (const pub of PUBLISHERS) {
-  try {
-    console.log(`  Creating publisher: ${pub.name}…`);
-    const result = await post("/publishers", pub);
-    apiKeys.push(result.apiKey);
-    console.log(`  ✅ ${pub.name} created`);
-  } catch (err) {
-    // Publisher may already exist on re-runs
-    console.warn(`  ⚠  ${pub.name}: ${err.message} (may already exist)`);
-    apiKeys.push(process.env[`PUBLISHER${PUBLISHERS.indexOf(pub) + 1}_API_KEY`] ?? "");
+    const { key } = PUBLISHERS[publisherIdx];
+    const idempotencyKey = createHash("sha256")
+      .update(JSON.stringify([resource.title, resource.externalUrl]))
+      .digest("hex");
+    const created = await request("/resources", {
+      method: "POST", body: resource, key, idempotencyKey,
+    });
+    existing.push({ ...resource, id: created.id });
+    console.log("Created " + resource.title + " (" + created.id + ")");
   }
 }
 
-// 2. Publish resources
-const published = [];
-for (const r of RESOURCES) {
-  const apiKey = apiKeys[r.publisherIdx];
-  if (!apiKey) { console.warn(`  ⚠  No API key for publisher ${r.publisherIdx}, skipping.`); continue; }
-
-  try {
-    console.log(`\n  Publishing: "${r.title}"…`);
-    const result = await post(
-      "/resources",
-      { title: r.title, description: r.description, price: r.price, externalUrl: r.externalUrl },
-      apiKey,
-    );
-    published.push(result);
-    console.log(`  ✅ Resource ID: ${result.id}`);
-    console.log(`     Access URL:  ${result.accessUrl}`);
-  } catch (err) {
-    console.error(`  ❌ Failed to publish "${r.title}": ${err.message}`);
-  }
-}
-
-// 3. Verify catalog
-console.log("\n  Verifying catalog…");
 try {
-  const catalog = await get("/resources");
-  const items   = catalog.resources ?? catalog.data ?? catalog;
-  console.log(`  ✅ Catalog has ${Array.isArray(items) ? items.length : "?"} listed resource(s)\n`);
-} catch (err) {
-  console.warn(`  ⚠  Catalog check failed: ${err.message}`);
+  await main();
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 }
-
-// 4. Print summary
-console.log("╔══════════════════════════════════════════════════════╗");
-console.log("║   Catalog seeded ✅                                  ║");
-console.log("╚══════════════════════════════════════════════════════╝\n");
-console.log("Published resources:");
-for (const r of published) {
-  console.log(`  • ${r.id}  ${r.accessUrl}`);
-}
-console.log("\nNew resources stay hidden until verified (My Vault → Verify in the web app).");
-console.log("Next → verify everything end-to-end:");
-console.log("  node scripts/06-smoke-test.js\n");
-
